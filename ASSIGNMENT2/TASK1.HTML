@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assignment 2 - Task 1: Student Records</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 40px; 
+            background-color: #f4f7f6; 
+        }
+        .container { 
+            background: white; 
+            padding: 25px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+            max-width: 550px; 
+        }
+        h2 { margin-top: 0; color: #333; }
+        
+        /* Table Layout Styling */
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 15px; 
+        }
+        th, td { 
+            border: 1px solid #dee2e6; 
+            padding: 12px; 
+            text-align: left; 
+        }
+        th { 
+            background-color: #007bff; 
+            color: white; 
+        }
+        
+        /* Pass/Fail Highlight colors */
+        .pass { 
+            color: #28a745; 
+            font-weight: bold; 
+        }
+        .fail { 
+            color: #dc3545; 
+            font-weight: bold; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Student Performance Results</h2>
+        <table id="results-table">
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Average Score</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script>
+        const schoolData = '{"classA":[{"name":"Amara", "CSC101":72 , "CSC102":55 , "CSC103":68},{"name":"Chidi", "CSC101":40 , "CSC102":48 , "CSC103":35},{"name":"Ngozi", "CSC101":85 , "CSC102":90 , "CSC103":78},{"name":"Emeka", "CSC101":60 , "CSC102":52 , "CSC103":44}],"classB":[{"name":"Fatima", "CSC101":91 , "CSC102":88 , "CSC103":95},{"name":"Tunde", "CSC101":30 , "CSC102":45 , "CSC103":50},{"name":"Blessing" ,"CSC101":77 , "CSC102":63 , "CSC103":70},{"name":"Seun", "CSC101":55 , "CSC102":49 , "CSC103":58}]}';
+
+        const parsed = JSON.parse(schoolData);
+        const tbody = document.querySelector("#results-table tbody");
+        const combinedStudents = [...parsed.classA, ...parsed.classB];
+
+        combinedStudents.forEach(student => {
+            let average = (student.CSC101 + student.CSC102 + student.CSC103) / 3;
+            average = average.toFixed(1); 
+            
+            let passed = average >= 50;
+            let finalStatus = passed ? "Pass" : "Fail";
+            let cssStyleClass = passed ? "pass" : "fail";
+
+            tbody.innerHTML += `
+                <tr>
+                    <td>${student.name}</td>
+                    <td>${average}</td>
+                    <td class="${cssStyleClass}">${finalStatus}</td>
+                </tr>`;
+        });
+    </script>
+</body>
+</html>

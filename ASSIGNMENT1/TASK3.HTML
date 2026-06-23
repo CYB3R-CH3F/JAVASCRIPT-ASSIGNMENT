@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assignment 1 - Task 3: Interactive Quiz</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 40px; 
+            background-color: #f4f7f6; 
+        }
+        
+        #quiz-card { 
+            max-width: 500px; 
+            padding: 30px; 
+            border-radius: 8px; 
+            background: #ffffff; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+            transition: background 0.4s ease; 
+        }
+        h2 { margin-top: 0; color: #333; }
+        h3 { color: #222; margin-bottom: 20px; }
+        
+      
+        .quiz-btn { 
+            display: block; 
+            width: 100%; 
+            margin: 12px 0; 
+            padding: 14px; 
+            text-align: left; 
+            background: #f8f9fa; 
+            border: 1px solid #ced4da; 
+            border-radius: 6px; 
+            font-size: 16px; 
+            cursor: pointer; 
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .quiz-btn:hover {
+            background-color: #e2e6ea;
+        }
+        .quiz-btn:disabled {
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Interactive Quiz</h2>
+    <div id="quiz-card">
+        <h3 id="question-text">Loading Question...</h3>
+        <div id="options-box"></div>
+    </div>
+
+    <script>
+        
+        const quizData = [
+            { 
+                q: "What is the capital of Nigeria?", 
+                options: ["Lagos", "Abuja", "Ibadan", "Enugu"], 
+                a: "Abuja" 
+            },
+            { 
+                q: "Which programming language is used for web DOM manipulation?", 
+                options: ["Python", "C++", "JavaScript", "Java"], 
+                a: "JavaScript" 
+            },
+            { 
+                q: "What does JSON stand for?", 
+                options: ["JavaScript Object Notation", "JS Oriented Name", "Java Object Notation", "None"], 
+                a: "JavaScript Object Notation" 
+            },
+            { 
+                q: "Which HTML tag is used to link a JavaScript file?", 
+                options: ["&ltlink&gt", "&ltjs&gt", "&ltscript&gt", "&ltsrc&gt"], 
+                a: "&ltscript&gt" 
+            }
+        ];
+
+        let currentQ = 0;
+        let score = 0;
+
+       
+        function loadQuestion() {
+            const card = document.getElementById("quiz-card");
+            card.style.backgroundColor = "#ffffff"; 
+            
+          
+            if (currentQ >= quizData.length) {
+                let remark = score >= 3 ? "Excellent Work!" : "Keep practicing!";
+                card.innerHTML = `
+                    <h3>Quiz Finished!</h3>
+                    <p>Your Final Score: <strong>${score}/${quizData.length}</strong></p>
+                    <p>Remark: <em>${remark}</em></p>
+                `;
+                return;
+            }
+
+            
+            const currentData = quizData[currentQ];
+            
+           
+            document.getElementById("question-text").innerText = currentData.q;
+            
+      
+            const optionsContainer = document.getElementById("options-box");
+            optionsContainer.innerHTML = "";
+
+           
+            currentData.options.forEach(opt => {
+                const escapedOpt = opt.replace(/'/g, "\\'");
+                optionsContainer.innerHTML += `
+                    <button class="quiz-btn" onclick="checkAnswer('${escapedOpt}')">${opt}</button>
+                `;
+            });
+        }
+
+        
+        function checkAnswer(selected) {
+            const card = document.getElementById("quiz-card");
+            const correctAnswer = quizData[currentQ].a;
+            
+            // Turn off buttons instantly so user cannot double-click answers
+            document.querySelectorAll('.quiz-btn').forEach(btn => btn.disabled = true);
+
+            if (selected === correctAnswer) {
+                card.style.backgroundColor = "#d4edda"; 
+                score++;
+            } else {
+                card.style.backgroundColor = "#f8d7da"; 
+            }
+
+            // Wait exactly 1 second (1000ms), then move to the next question
+            setTimeout(() => {
+                currentQ++;
+                loadQuestion();
+            }, 1000);
+        }
+
+        
+        window.onload = loadQuestion;
+    </script>
+</body>
+</html>

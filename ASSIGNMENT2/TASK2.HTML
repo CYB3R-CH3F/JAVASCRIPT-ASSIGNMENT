@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Assignment 2 - Task 2: Live Validator Form</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background-color: #f4f7f6;
+      }
+      .form-card {
+        background: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        max-width: 400px;
+      }
+      h2 {
+        margin-top: 0;
+        color: #333;
+      }
+      .field-group {
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: #495057;
+      }
+
+      input {
+        padding: 10px;
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        font-size: 15px;
+      }
+      input:focus {
+        outline: none;
+        border-color: #80bdff;
+      }
+
+      /* Help feedback labels underneath fields */
+      .helper-text {
+        font-size: 13px;
+        font-weight: bold;
+        margin-top: 6px;
+        display: block;
+      }
+      .valid {
+        color: #28a745;
+      } /* Green message */
+      .invalid {
+        color: #dc3545;
+      } /* Red message */
+    </style>
+  </head>
+  <body>
+    <div class="form-card">
+      <h2>Live Input Validator</h2>
+      <form id="signUpForm" onsubmit="event.preventDefault()">
+        <div class="field-group">
+          <label>Username</label>
+          <input
+            type="text"
+            id="userField"
+            oninput="checkUser()"
+            placeholder="e.g. Adebakin09"
+          />
+          <span id="user-info" class="helper-text"></span>
+        </div>
+
+        <div class="field-group">
+          <label>Password</label>
+          <input
+            type="password"
+            id="passField"
+            oninput="checkPass()"
+            placeholder="••••••••"
+          />
+          <span id="pass-info" class="helper-text"></span>
+        </div>
+
+        <div class="field-group">
+          <label>Nigerian Phone Number</label>
+          <input
+            type="text"
+            id="phoneField"
+            oninput="checkPhone()"
+            placeholder="e.g. +2348012345678"
+          />
+          <span id="phone-info" class="helper-text"></span>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      function checkUser() {
+        const entry = document.getElementById("userField").value;
+        const expression = /^[a-zA-Z0-9]{5,15}$/;
+        displayFeedback(
+          "user-info",
+          expression.test(entry),
+          "✓ Valid Username.",
+          "✗ Must be 5–15 letters or numbers.",
+        );
+      }
+
+      function checkPass() {
+        const entry = document.getElementById("passField").value;
+        const expression =
+          /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+=\[{\]};:<>|./?,-]).{8,}$/;
+        displayFeedback(
+          "pass-info",
+          expression.test(entry),
+          "✓ Secure password.",
+          "✗ Needs 8+ chars, 1 capital, 1 number, and 1 symbol.",
+        );
+      }
+
+      function checkPhone() {
+        const entry = document.getElementById("phoneField").value;
+        const expression = /^(\+234)\d{10}$/;
+        displayFeedback(
+          "phone-info",
+          expression.test(entry),
+          "✓ Correct format.",
+          "✗ Must be +234 followed by exactly 10 digits.",
+        );
+      }
+
+      function displayFeedback(targetSpanId, passesTest, passText, failText) {
+        const labelTarget = document.getElementById(targetSpanId);
+        if (passesTest) {
+          labelTarget.innerText = passText;
+          labelTarget.className = "helper-text valid";
+        } else {
+          labelTarget.innerText = failText;
+          labelTarget.className = "helper-text invalid";
+        }
+      }
+    </script>
+  </body>
+</html>
